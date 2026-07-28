@@ -16,6 +16,7 @@
         <knife4j.version>4.4.0</knife4j.version>
         <langchain4j.version>1.0.0-beta3</langchain4j.version>
         <mybatis-plus.version>3.5.13</mybatis-plus.version>
+        <lombok.version>1.18.42</lombok.version>
     </properties>
     <dependencies>
         <!-- web应用程序核心依赖 -->
@@ -46,6 +47,16 @@
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <dependencyManagement>
