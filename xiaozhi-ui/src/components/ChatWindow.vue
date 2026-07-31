@@ -2,7 +2,7 @@
   <div class="app-layout">
     <div class="sidebar">
       <div class="logo-section">
-        <img src="@/assets/logo.png" alt="硅谷小智" width="160" height="160" />
+        <img src="@/assets/logo.png" alt="小智助手" width="160" height="160" />
         <span class="logo-text">小智助手（医疗版）</span>
       </div>
       <el-button class="new-chat-button" @click="newChat">
@@ -187,162 +187,385 @@ const newChat = () => {
 
 </script>
 <style scoped>
+/* ========== 全局布局 ========== */
 .app-layout {
   display: flex;
   height: 100vh;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f5f7fa 50%, #e6f7ff 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
+/* ========== 侧边栏 ========== */
 .sidebar {
-  width: 200px;
-  background-color: #f4f4f9;
-  padding: 20px;
+  width: 240px;
+  background: linear-gradient(180deg, #1a3a5c 0%, #0d2137 100%);
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
 }
 
 .logo-section {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-bottom: 12px;
+}
+
+.logo-section img {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-section img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
 }
 
 .logo-text {
-  font-size: 18px;
-  font-weight: bold;
-  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 14px;
+  color: #e0e8f0;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .new-chat-button {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 24px;
+  height: 42px;
+  border-radius: 21px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(79, 172, 254, 0.35);
+  transition: all 0.3s ease !important;
 }
 
+.new-chat-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5) !important;
+}
+
+.new-chat-button:active {
+  transform: translateY(0);
+}
+
+/* ========== 主内容区 ========== */
 .main-content {
   flex: 1;
   padding: 20px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .chat-container {
   display: flex;
   flex-direction: column;
   height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
 }
 
+/* ========== 消息列表 ========== */
 .message-list {
   flex: 1;
   overflow-y: auto;
-  padding: 10px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  background-color: #fff;
-  margin-bottom: 10px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+/* 自定义滚动条 */
+.message-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.message-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ========== 消息气泡 ========== */
 .message {
-  margin-bottom: 10px;
-  padding: 10px;
-  border-radius: 4px;
+  margin-bottom: 16px;
+  padding: 0;
   display: flex;
-  /* align-items: center; */
+  animation: messageSlideIn 0.35s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .user-message {
   max-width: 70%;
-  background-color: #e1f5fe;
   align-self: flex-end;
   flex-direction: row-reverse;
 }
 
 .bot-message {
-  max-width: 100%;
-  background-color: #f1f8e9;
+  max-width: 85%;
   align-self: flex-start;
 }
 
+/* ========== 消息图标（头像） ========== */
 .message-icon {
-  margin: 0 10px;
-  font-size: 1.2em;
+  margin: 0 12px;
+  font-size: 1.3em;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+
+.user-message .message-icon {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+}
+
+.bot-message .message-icon {
+  background: linear-gradient(135deg, #a8edea, #6dd5ed);
+  color: #0d2137;
+}
+
+/* ========== 消息内容 ========== */
 .message-content {
   flex: 1;
-  line-height: 1.6;
+  line-height: 1.7;
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-size: 14px;
+  color: #2c3e50;
+  word-break: break-word;
 }
- 
+
+.user-message .message-content {
+  background: linear-gradient(135deg, #4facfe 0%, #38bdf8 100%);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 2px 12px rgba(79, 172, 254, 0.25);
+}
+
+.bot-message .message-content {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* ========== Markdown 渲染 ========== */
 .message-content :deep(p) {
-  margin: 0.5em 0;
+  margin: 0.4em 0;
 }
- 
+
+.message-content :deep(p:first-child) {
+  margin-top: 0;
+}
+
+.message-content :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
 .message-content :deep(pre) {
-  background-color: #f6f8fa;
+  background: #1e293b;
   padding: 16px;
-  border-radius: 6px;
+  border-radius: 10px;
   overflow-x: auto;
-  margin: 8px 0;
+  margin: 10px 0;
+  border: 1px solid #334155;
 }
- 
+
+.message-content :deep(pre)::-webkit-scrollbar {
+  height: 4px;
+}
+
+.message-content :deep(pre)::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
 .message-content :deep(code) {
-  font-family: Consolas, Monaco, 'Andale Mono', monospace;
-  font-size: 0.9em;
-  background-color: rgba(27, 31, 35, 0.05);
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
+  font-family: 'JetBrains Mono', Consolas, Monaco, 'Courier New', monospace;
+  font-size: 0.88em;
+  background-color: rgba(79, 172, 254, 0.08);
+  padding: 0.2em 0.45em;
+  border-radius: 5px;
+  color: #0891b2;
 }
- 
+
+.user-message .message-content :deep(code) {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
 .message-content :deep(pre code) {
   background-color: transparent;
   padding: 0;
+  color: #e2e8f0;
 }
- 
+
 .message-content :deep(blockquote) {
-  border-left: 4px solid #dfe2e5;
+  border-left: 4px solid #4facfe;
   padding-left: 16px;
-  margin: 8px 0;
-  color: #6a737d;
+  margin: 10px 0;
+  color: #64748b;
+  background: rgba(79, 172, 254, 0.04);
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
 }
- 
+
 .message-content :deep(table) {
   border-collapse: collapse;
   width: 100%;
-  margin: 8px 0;
+  margin: 10px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
- 
+
 .message-content :deep(th),
 .message-content :deep(td) {
-  border: 1px solid #dfe2e5;
-  padding: 6px 13px;
+  border: 1px solid #e2e8f0;
+  padding: 10px 14px;
+  font-size: 13px;
 }
- 
+
+.message-content :deep(th) {
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  font-weight: 600;
+  color: #334155;
+}
+
 .message-content :deep(tr:nth-child(2n)) {
-  background-color: #f6f8fa;
+  background-color: #f8fafc;
 }
- 
+
 .message-content :deep(ul),
 .message-content :deep(ol) {
-  padding-left: 2em;
+  padding-left: 1.8em;
   margin: 8px 0;
 }
- 
+
+.message-content :deep(li) {
+  margin-bottom: 4px;
+}
+
+.message-content :deep(strong) {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.message-content :deep(a) {
+  color: #4facfe;
+  text-decoration: none;
+  border-bottom: 1px dashed #4facfe;
+  transition: all 0.2s ease;
+}
+
+.message-content :deep(a):hover {
+  color: #0284c7;
+  border-bottom-style: solid;
+}
+
 .message-content :deep(img) {
   max-width: 100%;
   box-sizing: border-box;
+  border-radius: 8px;
+  margin: 8px 0;
 }
 
+.message-content :deep(h1),
+.message-content :deep(h2),
+.message-content :deep(h3),
+.message-content :deep(h4) {
+  margin: 14px 0 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.message-content :deep(h1) {
+  font-size: 1.4em;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.message-content :deep(h2) {
+  font-size: 1.2em;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.message-content :deep(hr) {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 12px 0;
+}
+
+/* ========== 加载动画 ========== */
 .loading-dots {
   padding-left: 5px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .dot {
   display: inline-block;
-  margin-left: 5px;
+  margin-left: 4px;
   width: 8px;
   height: 8px;
-  background-color: #000000;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
   border-radius: 50%;
   animation: pulse 1.2s infinite ease-in-out both;
+  box-shadow: 0 0 6px rgba(79, 172, 254, 0.3);
 }
 
 .dot:nth-child(2) {
@@ -350,7 +573,6 @@ const newChat = () => {
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     transform: scale(0.6);
@@ -358,24 +580,82 @@ const newChat = () => {
   }
 
   50% {
-    transform: scale(1);
+    transform: scale(1.15);
     opacity: 1;
   }
 }
 
+/* ========== 输入区域 ========== */
 .input-container {
   display: flex;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: box-shadow 0.3s ease;
+}
+
+.input-container:focus-within {
+  box-shadow: 0 4px 24px rgba(79, 172, 254, 0.15);
+  border-color: rgba(79, 172, 254, 0.3);
 }
 
 .input-container .el-input {
   flex: 1;
-  margin-right: 10px;
+  margin-right: 12px;
 }
 
-/* 媒体查询，当设备宽度小于等于 768px 时应用以下样式 */
+.input-container :deep(.el-input__wrapper) {
+  border-radius: 22px;
+  box-shadow: none !important;
+  padding: 0 18px;
+  height: 44px;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.input-container :deep(.el-input__wrapper):hover {
+  background: #f1f5f9;
+}
+
+.input-container :deep(.el-input__wrapper.is-focus) {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.2) !important;
+}
+
+.input-container :deep(.el-button) {
+  border-radius: 22px;
+  height: 44px;
+  padding: 0 28px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  border: none;
+  box-shadow: 0 2px 10px rgba(79, 172, 254, 0.3);
+  transition: all 0.3s ease;
+}
+
+.input-container :deep(.el-button):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(79, 172, 254, 0.45);
+}
+
+.input-container :deep(.el-button):active {
+  transform: translateY(0);
+}
+
+.input-container :deep(.el-button.is-disabled) {
+  opacity: 0.5;
+  transform: none;
+  background: linear-gradient(135deg, #93c5fd 0%, #7dd3fc 100%);
+}
+
+/* ========== 响应式：平板/手机 ========== */
 @media (max-width: 768px) {
   .main-content {
-    padding: 10px 0 10px 0;
+    padding: 8px;
   }
 
   .app-layout {
@@ -383,70 +663,68 @@ const newChat = () => {
   }
 
   .sidebar {
-    /* display: none; */
     width: 100%;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .sidebar::after {
+    display: none;
   }
 
   .logo-section {
     flex-direction: row;
     align-items: center;
-  }
-
-  .logo-text {
-    font-size: 20px;
+    margin-bottom: 0;
   }
 
   .logo-section img {
-    width: 40px;
-    height: 40px;
-  }
-
-  .new-chat-button {
-    margin-right: 30px;
-    width: auto;
-    margin-top: 5px;
-  }
-}
-
-/* 媒体查询，当设备宽度大于 768px 时应用原来的样式 */
-@media (min-width: 769px) {
-  .main-content {
-    padding: 0 0 10px 10px;
-  }
-
-  .app-layout {
-    display: flex;
-    height: 100vh;
-  }
-
-  .sidebar {
-    width: 200px;
-    background-color: #f4f4f9;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .logo-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px;
+    margin-right: 10px;
   }
 
   .logo-text {
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 10px;
+    font-size: 16px;
+    margin-top: 0;
   }
 
   .new-chat-button {
-    width: 100%;
-    margin-top: 20px;
+    margin-right: 0;
+    width: auto;
+    margin-top: 0;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .message-list {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .input-container {
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+
+  .user-message {
+    max-width: 85%;
+  }
+
+  .bot-message {
+    max-width: 95%;
+  }
+}
+
+/* ========== 响应式：桌面端 ========== */
+@media (min-width: 769px) {
+  .main-content {
+    padding: 20px;
   }
 }
 </style>
